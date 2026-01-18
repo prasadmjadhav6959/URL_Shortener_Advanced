@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3 class="text-center">Your URL History</h3>
+
+<table class="table table-bordered mt-3">
+    <tr>
+        <th>Original URL</th>
+        <th>Short URL</th>
+    </tr>
+    {% for url in urls %}
+    <tr>
+        <td>{{ url.original_url }}</td>
+        <td>
+            <a href="/{{ url.short_code }}" target="_blank">
+                {{ request.host_url }}{{ url.short_code }}
+            </a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

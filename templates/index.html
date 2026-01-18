@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3 class="text-center">Shorten URL</h3>
+
+<form method="POST" class="mt-3">
+    <input name="url" class="form-control mb-2" placeholder="Enter URL" required>
+    <button class="btn btn-primary w-100">Shorten</button>
+</form>
+
+{% if short_url %}
+<div class="alert alert-success mt-3 text-center">
+    {{ short_url }}
+</div>
+{% endif %}
+{% endblock %}
